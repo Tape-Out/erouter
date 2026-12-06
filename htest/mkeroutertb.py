@@ -231,6 +231,9 @@ def route(i, pfx, ln, o, nh):
 
 # ---- 装表 ----
 W(0x000, 1)
+C(0x0F4, 0x07000003, "arch_id is %08h, want %08h")
+C(0x0F8, (F << 16) | (R << 8) | P, "cap is %08h, want %08h")
+C(0x0FC, 0x00010000, "version is %08h, want %08h")
 for p in range(P):
     W(0x010 + 8 * p, (mac(p)[0] << 8) | mac(p)[1])
     W(0x014 + 8 * p, (mac(p)[2] << 24) | (mac(p)[3] << 16) | (mac(p)[4] << 8) | mac(p)[5])

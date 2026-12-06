@@ -284,6 +284,12 @@ module mkErouter#(ErouterCfg cfg)(ErouterIfc#(aw, dw, ports, routes, mtu, frames
     r.longcnt_in(cnt[pack(TooLong)]);
     r.busycnt_in(cnt[pack(Busy)]);
     r.arpcnt_in(cnt[pack(Answered)]);
+    Bit#(4) nfB = fromInteger(valueOf(frames));
+    Bit#(8) nrB = fromInteger(valueOf(routes));
+    Bit#(8) npB = fromInteger(valueOf(ports));
+    r.arch_id_in(32'h0700_0003);
+    r.cap_in({12'b0, nfB, nrB, npB});
+    r.version_in(32'h0001_0000);
   endrule
 
   interface regs = r.regs;
